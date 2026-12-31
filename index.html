@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#FFF6EE" />
+  <title>Happy Anniversary 3 Years 🤎🤍</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Soft floating ambient hearts / sparkles background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+    <div class="floating-decor" id="floating-decor"></div>
+  </div>
+
+  <!-- Confetti & Heart Burst Canvas -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Top Bar: Progress Dots & Sound Toggle -->
+  <header class="top-bar">
+    <div class="brand-chip">
+      <span class="bear-dot bear-dudu" aria-hidden="true"></span>
+      <span class="bear-dot bear-bubu" aria-hidden="true"></span>
+      <span id="brand-label">Happy 3rd Anniversary</span>
+    </div>
+
+    <div class="top-controls">
+      <nav class="step-dots" aria-label="Tiến trình">
+        <span class="dot is-active" data-step="0" title="Hộp quà"></span>
+        <span class="dot" data-step="1" title="Bánh kem"></span>
+        <span class="dot" data-step="2" title="Bức thư"></span>
+        <span class="dot" data-step="3" title="Câu hỏi"></span>
+        <span class="dot" data-step="4" title="Chúc mừng"></span>
+      </nav>
+      <button type="button" id="sound-toggle" class="icon-btn" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh">
+        <span id="sound-icon">🔊</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage Container -->
+  <main class="app-shell">
+    <!-- ==================== STAGE 1: GIFT BOX ==================== -->
+    <section id="stage-gift" class="stage is-active" data-stage="0" aria-label="Hộp quà kỉ niệm">
+      <div class="story-card gift-card">
+        <div class="cute-pill" id="gift-pill">Quà đặc biệt cho em yêu</div>
+        <h1 class="stage-title" id="gift-title">Anh có một bất ngờ nhỏ dành cho em nè!</h1>
+        <p class="stage-subtitle" id="gift-subtitle">Chạm vào hộp quà bên dưới để mở ra nha</p>
+
+        <button type="button" id="gift-trigger" class="gift-stage-btn" aria-label="Mở hộp quà">
+          <span class="gift-glow" aria-hidden="true"></span>
+          <span class="sparkle sp-1" aria-hidden="true">✦</span>
+          <span class="sparkle sp-2" aria-hidden="true">♡</span>
+          <span class="sparkle sp-3" aria-hidden="true">✦</span>
+          <span class="sparkle sp-4" aria-hidden="true">♡</span>
+          <img
+            src="./assets/gift-box.png"
+            alt="Hộp quà màu hồng thắt nơ đỏ"
+            class="gift-img"
+            draggable="false"
+          />
+          <span class="tap-hint">Chạm vào đây nè ✨</span>
+        </button>
+
+        <div class="action-row">
+          <button type="button" id="gift-open-btn" class="comic-btn comic-btn-pink">
+            <span id="gift-btn-text">Mở quà thôi! 🎁</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: DUDU WITH CAKE ==================== -->
+    <section id="stage-cake" class="stage" data-stage="1" aria-label="Dudu cầm bánh kem chúc mừng">
+      <div class="story-card cake-card">
+        <div class="ribbon-banner">
+          <span class="ribbon-wing left" aria-hidden="true"></span>
+          <span class="ribbon-body" id="cake-ribbon">Happy 3rd Anniversary!</span>
+          <span class="ribbon-wing right" aria-hidden="true"></span>
+        </div>
+
+        <div class="sticker-frame cake-frame">
+          <div class="sticker-halo" aria-hidden="true"></div>
+          <img
+            src="./assets/dudu-cake.webp"
+            alt="Chú gấu Dudu cầm bánh kem hai tầng chúc mừng kỉ niệm 3 năm"
+            class="hero-sticker dudu-cake-img"
+            draggable="false"
+          />
+        </div>
+
+        <h1 class="stage-title" id="cake-title">Chúc mừng kỉ niệm 3 năm yêu nhau!</h1>
+        <p class="stage-subtitle" id="cake-subtitle">
+          Cảm ơn em vì đã luôn ở bên, yêu thương và cùng anh viết nên 3 năm thật dịu dàng và hạnh phúc 🤎🤍
+        </p>
+
+        <div class="action-row">
+          <button type="button" id="cake-next-btn" class="comic-btn comic-btn-pink comic-btn-next">
+            <span id="cake-next-text">Next</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: LOVE LETTER ==================== -->
+    <section id="stage-letter" class="stage" data-stage="2" aria-label="Đọc thư kỉ niệm">
+      <div class="story-card letter-card">
+        <span class="washi-tape tape-left" aria-hidden="true"></span>
+        <span class="washi-tape tape-right" aria-hidden="true"></span>
+
+        <div class="letter-header">
+          <div class="letter-sticker-wrap">
+            <img
+              src="./assets/bubu-letter.webp"
+              alt="Gấu Bubu cầm phong thư tình yêu"
+              class="letter-sticker"
+              draggable="false"
+            />
+          </div>
+          <div class="letter-meta">
+            <span class="cute-pill pill-cream" id="letter-tag">Thư gửi em</span>
+            <span class="letter-date" id="letter-date">Kỉ niệm 3 năm yêu nhau</span>
+          </div>
+        </div>
+
+        <div class="letter-paper-wrap">
+          <article class="letter-paper" id="letter-paper">
+            <h2 class="letter-greeting" id="letter-greeting">Gửi em yêu của anh,</h2>
+            <div class="letter-body" id="letter-body"></div>
+            <div class="letter-signoff">
+              <p class="letter-closing" id="letter-closing">Thương em thật nhiều,</p>
+              <p class="letter-signature" id="letter-signature">Dudu của em 🤎</p>
+            </div>
+          </article>
+          <div class="wax-seal" aria-hidden="true">♥</div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="letter-next-btn" class="comic-btn comic-btn-pink comic-btn-next">
+            <span id="letter-next-text">Next</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: TRICK QUESTION ==================== -->
+    <section id="stage-question" class="stage" data-stage="3" aria-label="Câu hỏi đặc biệt">
+      <div class="story-card question-card">
+        <!-- Playful Invalid Answer Comic Speech Bubble -->
+        <div id="invalid-toast" class="speech-bubble" role="status" aria-live="polite" aria-hidden="true">
+          <span id="invalid-toast-text">Đáp án không hợp lệ! 😤</span>
+        </div>
+
+        <div class="sticker-frame question-frame">
+          <img
+            id="question-sticker"
+            src="./assets/dudu-shy.webp"
+            alt="Gấu Dudu hồi hộp chờ câu trả lời"
+            class="hero-sticker question-sticker-img"
+            draggable="false"
+          />
+        </div>
+
+        <h1 class="stage-title question-title" id="question-title">Em có muốn tiếp tục?</h1>
+        <p class="stage-subtitle" id="question-subtitle">
+          Cùng anh đi tiếp sang năm thứ 4, thứ 5 và thật nhiều năm nữa nhé?
+        </p>
+
+        <!-- Dedicated iPad-safe interactive arena for Yes and runaway No -->
+        <div id="choice-arena" class="choice-arena">
+          <button type="button" id="btn-yes" class="comic-btn comic-btn-yes">
+            <span id="yes-btn-text">Yes 💖</span>
+          </button>
+          <button type="button" id="btn-no" class="comic-btn comic-btn-no">
+            <span id="no-btn-text">No</span>
+          </button>
+        </div>
+
+        <p id="attempt-hint" class="attempt-hint" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: CELEBRATION FINALE ==================== -->
+    <section id="stage-finale" class="stage" data-stage="4" aria-label="Chúc mừng tiếp tục bên nhau">
+      <div class="story-card finale-card">
+        <div class="cute-pill pill-love" id="finale-badge">3 Years &amp; Forever</div>
+
+        <div class="finale-showcase">
+          <div class="finale-side-sticker left-buddy">
+            <img
+              src="./assets/dudu-cheer.gif"
+              alt="Gấu Dudu reo hò vui sướng"
+              draggable="false"
+            />
+          </div>
+
+          <div class="finale-hero-frame">
+            <div class="sticker-halo finale-halo" aria-hidden="true"></div>
+            <img
+              id="finale-main-sticker"
+              src="./assets/bubu-dudu-hug.gif"
+              alt="Bubu và Dudu ôm nhau chúc mừng hạnh phúc"
+              class="hero-sticker finale-hug-img"
+              draggable="false"
+            />
+          </div>
+
+          <div class="finale-side-sticker right-buddy">
+            <img
+              src="./assets/bubu-dudu-dance.gif"
+              alt="Bubu và Dudu nắm tay nhảy múa vui vẻ"
+              draggable="false"
+            />
+          </div>
+        </div>
+
+        <h1 class="stage-title finale-title" id="finale-title">
+          Yayyy! Chúc mừng tụi mình tiếp tục bên nhau!
+        </h1>
+        <p class="stage-subtitle finale-subtitle" id="finale-subtitle">
+          Cảm ơn em đã chọn Yes! Hẹn em ở năm thứ 4, thứ 5 và mãi mãi về sau với thật nhiều niềm vui và yêu thương nhé 🤎🤍
+        </p>
+
+        <div class="keepsake-strip">
+          <span class="keepsake-item">🤎 Dudu</span>
+          <span class="keepsake-heart" aria-hidden="true">❤</span>
+          <span class="keepsake-item">Bubu 🤍</span>
+          <span class="keepsake-divider" aria-hidden="true">•</span>
+          <span class="keepsake-item" id="finale-years">3 Năm Bên Nhau</span>
+        </div>
+
+        <p class="finale-footer-note" id="finale-footer-note">
+          — Kết thúc bất ngờ nhỏ, nhưng chuyện của tụi mình vẫn tiếp tục mãi nhé ∞ —
+        </p>
+
+        <div class="action-row">
+          <button type="button" id="replay-btn" class="comic-btn comic-btn-soft">
+            <span id="replay-btn-text">Xem lại từ đầu ↺</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./letter-config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
