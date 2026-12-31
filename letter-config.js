@@ -26,18 +26,17 @@ window.ANNIVERSARY_CONFIG = {
     nextButton: "Next"
   },
 
-  // Trang 3: Nội dung bức thư của bạn (bạn gửi nội dung thật sau để thay vào đây nhé!)
+  // Trang 3: Nội dung bức thư của bạn
   letter: {
     tag: "Thư gửi em",
-    greeting: "Gửi em yêu của anh,",
+    greeting: "Gửi Bubu chúi,",
     dateLabel: "Kỉ niệm 3 năm yêu nhau",
     paragraphs: [
-      "Vậy là tụi mình đã cùng nhau đi qua trọn vẹn 3 năm rồi đó em ơi. Nghĩ lại từ những ngày đầu tiên cho đến tận hôm nay, mỗi khoảnh khắc có em ở bên đều là những kỉ niệm đẹp nhất trong lòng anh.",
-      "[Nội dung bức thư thật của bạn sẽ được đặt tại đây — bạn chỉ cần gửi lời nhắn cho mình hoặc chỉnh trực tiếp trong file letter-config.js nhé!]",
-      "Cảm ơn em vì luôn kiên nhẫn, bao dung và làm cho từng ngày trôi qua của anh trở nên ấm áp hơn rất nhiều. Mong rằng chặng đường phía trước, tụi mình vẫn sẽ luôn nắm chặt tay nhau như thế này nhé."
+      "Vậy là đã được 3 năm bên nhau rồi, hihii! Không nghĩ là bọn mình có thể gắn kết với nhau như vậy. Nhìn lại trong những năm qua thì bọn mình cũng có nhiều thay đổi: tiền bạc nè, tính tình nọ, đôi lúc trẻ con, đôi lúc hơi lớn tiếng xíu xiu, nhưng chắc chắn tình yêu là hăn bín mất. Anh thấy vô cùng biết ơn vì em lun nhẹ nhàng với anh ó. Đôi lúc nhìn lại anh thấy hơi vô tâm và ham chơi (1 phần anh nghĩ do bản tính, anh sẽ cố gắng để điều chỉnh), nhưng em vẫn lun cho anh cơ hội để thay đổi. Anh iu babiiii rất nhiều! Và cảm ơn Bubu vì luôn kiên nhẫn, động viên và an ủi anh trong 1 năm vừa qua khi anh phải đi làm, thời gian đầu có rất nhiều suy nghĩ tiêu cực.",
+      "Mong rằng chặng đường phía trước, 2 bọn mình sẽ có thật nhiều sức khỏe và thành công, đặc biệt là vẫn sẽ luôn bên nhau như riiiiiiiiiiiiiiiiiiiiiiiiiiii"
     ],
-    closing: "Thương em thật nhiều,",
-    signature: "Dudu của em 🤎",
+    closing: "",
+    signature: "Your Dudu",
     nextButton: "Next"
   },
 

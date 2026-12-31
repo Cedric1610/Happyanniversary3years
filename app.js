@@ -64,6 +64,10 @@
       setText("letter-date", cfg.letter.dateLabel);
       setText("letter-greeting", cfg.letter.greeting);
       setText("letter-closing", cfg.letter.closing);
+      const closingEl = document.getElementById("letter-closing");
+      if (closingEl) {
+        closingEl.style.display = cfg.letter.closing ? "" : "none";
+      }
       setText("letter-signature", cfg.letter.signature);
       setText("letter-next-text", cfg.letter.nextButton);
 

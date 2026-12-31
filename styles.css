@@ -750,6 +750,7 @@ body::before {
   font-size: 1.06rem;
   line-height: 1.82;
   color: #543B34;
+  overflow-wrap: break-word;
 }
 
 .letter-body p:last-child {
